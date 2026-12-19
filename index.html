@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hamza Awan — Software, ML &amp; Data Engineer</title>
+  <meta name="description" content="Portfolio of Hamza Awan — B.S. Computer Science, UTRGV (2026). Open to full-time SWE, ML &amp; Data roles. Building production ML pipelines, C++/Python RL systems, and deterministic full-stack software." />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="Hamza Awan — Software, ML &amp; Data Engineer" />
+  <meta property="og:description" content="B.S. CS, UTRGV (2026). 751K+ match ML pipeline, 63% Act 1 RL clear rate (~3× baseline), 2.47× chess engine speedup. Open to full-time SWE, ML &amp; Data roles." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://boxedcoffee.github.io/" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Hamza Awan — Software, ML &amp; Data Engineer" />
+  <meta name="twitter:description" content="B.S. CS, UTRGV (2026). Production ML pipelines, C++/Python RL bridges, and deterministic full-stack engineering. Open to full-time roles." />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%236366f1' stroke-width='2.5' stroke-opacity='0.65'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='ui-monospace,SFMono-Regular,monospace' font-weight='700' font-size='26' letter-spacing='-1'%3EHA%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#09090b',
+              900: '#101014',
+              850: '#141419',
+              800: '#1b1b22',
+              700: '#272731',
+            },
+            accent: {
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    html:not(.dark) {
+      color-scheme: light;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    /* Accessible keyboard focus ring */
+    :focus-visible {
+      outline: 2px solid #818cf8;
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+    /* Subtle ambient glow echoing boxed-gg-ten.vercel.app */
+    .dark .hero-glow {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(99, 102, 241, 0.14), transparent 40%),
+        radial-gradient(circle at 82% 8%, rgba(56, 189, 248, 0.08), transparent 36%);
+    }
+    html:not(.dark) .hero-glow {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(99, 102, 241, 0.08), transparent 40%),
+        radial-gradient(circle at 82% 8%, rgba(56, 189, 248, 0.06), transparent 36%);
+    }
+    .card-surface {
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .card-surface:hover {
+      transform: translateY(-2px);
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 10px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-enter {
+      animation: toastIn 180ms ease-out forwards;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.97) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-enter {
+      animation: modalIn 180ms ease-out forwards;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .card-surface:hover { transform: none; }
+    }
+
+    /* Print-only elements hidden on screen */
+    .print-only { display: none; }
+
+    /* Crisp ATS-friendly Resume Print Stylesheet */
+    @media print {
+      @page {
+        margin: 0.45in 0.5in;
+        size: letter;
+      }
+      html, body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 9.5pt !important;
+        line-height: 1.32 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print,
+      header,
+      footer,
+      #projectModal,
+      #toast,
+      .filter-tabs-wrap,
+      .screen-cta-row,
+      .screen-status-pill,
+      .also-shipped-strip,
+      .contact-cta-section {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .hero-glow {
+        background: none !important;
+        border-bottom: 1.5px solid #111827 !important;
+      }
+      main, section, .max-w-5xl {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+      section {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+        border-color: #d1d5db !important;
+        background: #ffffff !important;
+      }
+      h1 {
+        font-size: 20pt !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        line-height: 1.1 !important;
+      }
+      h2 {
+        font-size: 11.5pt !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.04em !important;
+        color: #000000 !important;
+        border-bottom: 1px solid #d1d5db !important;
+        padding-bottom: 2px !important;
+        margin-bottom: 6px !important;
+      }
+      h3 {
+        font-size: 10pt !important;
+        color: #111827 !important;
+      }
+      p, li, span, div {
+        color: #1f2937 !important;
+      }
+      .print-eyebrow {
+        display: none !important;
+      }
+      /* Impact strip compact row */
+      .impact-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        margin-top: 8px !important;
+      }
+      .impact-grid > div {
+        background: #f9fafb !important;
+        border: 1px solid #e5e7eb !important;
+        padding: 5px 7px !important;
+        border-radius: 4px !important;
+      }
+      .impact-grid .metric-val {
+        font-size: 11pt !important;
+        color: #000000 !important;
+      }
+      /* Always show all projects in clean single-column list when printing */
+      #projectsGrid {
+        display: block !important;
+      }
+      #projectsGrid article {
+        display: block !important;
+        background: #ffffff !important;
+        border: none !important;
+        border-bottom: 1px solid #e5e7eb !important;
+        border-radius: 0 !important;
+        padding: 6px 0 !important;
+        margin-bottom: 6px !important;
+        break-inside: avoid;
+        box-shadow: none !important;
+        transform: none !important;
+      }
+      #projectsGrid article:last-child {
+        border-bottom: none !important;
+      }
+      .card-metrics-row,
+      .card-footer-actions,
+      .card-tags-row {
+        display: none !important;
+      }
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+      }
+      .skills-grid > div,
+      .research-grid > div,
+      .exp-card,
+      .edu-card {
+        background: #ffffff !important;
+        border: 1px solid #e5e7eb !important;
+        padding: 6px 8px !important;
+        border-radius: 4px !important;
+        break-inside: avoid;
+      }
+      .research-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        margin-bottom: 8px !important;
+      }
+      .skill-pill {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        font-size: 8.5pt !important;
+      }
+      .skill-pill::after {
+        content: " ·";
+        color: #9ca3af;
+      }
+      .skill-pill:last-child::after {
+        content: "";
+      }
+      .print-link-url {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 8pt;
+        color: #4b5563 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900 dark:bg-obsidian-950 dark:text-zinc-100 min-h-screen transition-colors duration-200 selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Sticky Navigation (Hidden on Print) -->
+  <header class="no-print sticky top-0 z-40 border-b border-zinc-200/80 dark:border-obsidian-700/70 bg-white/85 dark:bg-obsidian-950/80 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-zinc-900 text-white dark:bg-zinc-100 dark:text-obsidian-950 font-mono text-xs font-semibold flex items-center justify-center tracking-tight group-hover:bg-indigo-500 group-hover:text-white transition-colors">
+          HA
+        </span>
+        <span class="font-semibold text-sm tracking-tight text-zinc-900 dark:text-zinc-100 hidden sm:inline">Hamza Awan</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 text-sm text-zinc-600 dark:text-zinc-400" aria-label="Primary navigation">
+        <a href="#projects" class="px-3 py-1.5 rounded-md hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">Projects</a>
+        <a href="#experience" class="px-3 py-1.5 rounded-md hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">Experience</a>
+        <a href="#skills" class="px-3 py-1.5 rounded-md hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">Skills</a>
+        <a href="#research" class="px-3 py-1.5 rounded-md hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">Research</a>
+        <a href="#contact" class="px-3 py-1.5 rounded-md hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="themeToggle" type="button" aria-label="Toggle color theme"
+          class="w-9 h-9 rounded-lg border border-zinc-200 dark:border-obsidian-700 bg-white dark:bg-obsidian-900 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:border-zinc-300 dark:hover:border-zinc-600 flex items-center justify-center transition-colors">
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button id="navCopyEmail" type="button"
+          class="h-9 px-3.5 rounded-lg bg-zinc-900 text-white dark:bg-indigo-500 dark:hover:bg-indigo-400 hover:bg-zinc-800 text-xs font-medium flex items-center gap-1.5 transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Copy Email</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative overflow-x-clip">
+    <!-- Hero -->
+    <section class="hero-glow border-b border-zinc-200/80 dark:border-obsidian-700/60">
+      <div class="max-w-5xl mx-auto px-5 pt-12 pb-12 sm:pt-18 sm:pb-14">
+        <!-- Availability Pill (Screen) -->
+        <div class="screen-status-pill inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-50/80 dark:bg-emerald-500/10 text-xs font-medium text-emerald-800 dark:text-emerald-300 mb-5">
+          <span class="relative flex h-2 w-2" aria-hidden="true">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          Open to full-time SWE, ML &amp; Data roles · Remote or Relocation
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-zinc-900 dark:text-white leading-[1.08]">
+          Hamza Awan
+        </h1>
+        <p class="mt-2.5 text-lg sm:text-xl font-medium text-indigo-600 dark:text-indigo-400">
+          Machine Learning Engineer · Data Engineer · Backend &amp; Full-Stack SWE
+        </p>
+
+        <!-- Print-Only Compact Resume Contact Header -->
+        <div class="print-only mt-1.5 text-xs font-mono text-zinc-700">
+          Brownsville, TX (Remote or Relocation: Austin, Dallas, Houston, San Antonio, Bay Area, Seattle, NYC) · awanhamza0@gmail.com · 956-667-1664 · github.com/BoxedCoffee · linkedin.com/in/hamza-awan-dev · boxed-gg-ten.vercel.app
+        </div>
+
+        <p class="mt-4 max-w-2xl text-base sm:text-[17px] leading-relaxed text-zinc-600 dark:text-zinc-300">
+          Ships measurable ML, data, and systems software — from a <span class="text-zinc-900 dark:text-white font-medium">751K-match Dockerized draft engine</span> and a <span class="text-zinc-900 dark:text-white font-medium">3× baseline C++/Python RL agent</span> to a <span class="text-zinc-900 dark:text-white font-medium">2.47× faster deterministic chess engine</span>. B.S. in Computer Science, UTRGV (2026).
+        </p>
+
+        <!-- Location & Phone Meta Row (Screen) -->
+        <div class="no-print mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Brownsville, TX · Relocation: Austin, Dallas, Houston, San Antonio, Bay Area, Seattle, NYC
+          </span>
+          <a href="tel:9566671664" class="inline-flex items-center gap-1.5 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors font-mono text-xs sm:text-sm">
+            <svg class="w-4 h-4 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            956-667-1664
+          </a>
+        </div>
+
+        <!-- Primary Recruiter Action CTAs (Hidden on Print) -->
+        <div class="screen-cta-row mt-7 flex flex-wrap items-center gap-2.5">
+          <a href="./Hamza_Awan_Resume.pdf" target="_blank" rel="noopener noreferrer"
+            class="h-10 px-5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-500 dark:bg-indigo-500 dark:hover:bg-indigo-400 text-sm font-semibold inline-flex items-center gap-2 shadow-sm shadow-indigo-500/20 transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            Resume (PDF)
+          </a>
+
+          <button id="printResumeBtn" type="button"
+            class="h-10 px-4 rounded-lg border border-zinc-300 dark:border-obsidian-700 bg-white dark:bg-obsidian-900 hover:border-zinc-400 dark:hover:border-zinc-500 text-sm font-medium inline-flex items-center gap-2 transition-colors">
+            <svg class="w-4 h-4 text-zinc-500 dark:text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            Print / Save PDF
+          </button>
+
+          <a href="https://github.com/BoxedCoffee" target="_blank" rel="noopener noreferrer"
+            class="h-10 px-4 rounded-lg border border-zinc-300 dark:border-obsidian-700 bg-white dark:bg-obsidian-900 hover:border-zinc-400 dark:hover:border-zinc-500 text-sm font-medium inline-flex items-center gap-2 transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+            GitHub
+          </a>
+
+          <a href="https://linkedin.com/in/hamza-awan-dev" target="_blank" rel="noopener noreferrer"
+            class="h-10 px-4 rounded-lg border border-zinc-300 dark:border-obsidian-700 bg-white dark:bg-obsidian-900 hover:border-zinc-400 dark:hover:border-zinc-500 text-sm font-medium inline-flex items-center gap-2 transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+            LinkedIn
+          </a>
+
+          <button id="heroCopyEmail" type="button"
+            class="h-10 px-4 rounded-lg border border-zinc-300 dark:border-obsidian-700 bg-white dark:bg-obsidian-900 hover:border-indigo-400 dark:hover:border-indigo-500/70 text-sm font-medium inline-flex items-center gap-2 transition-colors">
+            <svg class="w-4 h-4 text-indigo-500 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span class="font-mono text-xs sm:text-sm">awanhamza0@gmail.com</span>
+          </button>
+        </div>
+
+        <!-- Impact Metrics Strip -->
+        <div class="impact-grid mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-xl border border-zinc-200 dark:border-obsidian-700/80 bg-white/80 dark:bg-obsidian-900/70 p-4">
+            <div class="metric-val font-mono text-2xl sm:text-3xl font-semibold text-zinc-900 dark:text-white tracking-tight">751,339</div>
+            <div class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">Matches in LoLDraft ML pipeline</div>
+          </div>
+          <div class="rounded-xl border border-zinc-200 dark:border-obsidian-700/80 bg-white/80 dark:bg-obsidian-900/70 p-4">
+            <div class="metric-val font-mono text-2xl sm:text-3xl font-semibold text-zinc-900 dark:text-white tracking-tight">63%</div>
+            <div class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">SpireZero Act 1 clear (~3× baseline)</div>
+          </div>
+          <div class="rounded-xl border border-zinc-200 dark:border-obsidian-700/80 bg-white/80 dark:bg-obsidian-900/70 p-4">
+            <div class="metric-val font-mono text-2xl sm:text-3xl font-semibold text-zinc-900 dark:text-white tracking-tight">2.47×</div>
+            <div class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">Deterministic chess pass speedup</div>
+          </div>
+          <div class="rounded-xl border border-zinc-200 dark:border-obsidian-700/80 bg-white/80 dark:bg-obsidian-900/70 p-4">
+            <div class="metric-val font-mono text-2xl sm:text-3xl font-semibold text-zinc-900 dark:text-white tracking-tight">#30 US</div>
+            <div class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">IEEEXtreme 17.0 &amp; 18.0 (CyberHIB)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience (Placed early for recruiter scan & print flow) -->
+    <section id="experience" class="border-b border-zinc-200/80 dark:border-obsidian-700/60 bg-white/50 dark:bg-obsidian-900/30">
+      <div class="max-w-5xl mx-auto px-5 py-14">
+        <p class="print-eyebrow font-mono text-xs uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1.5">Experience</p>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white mb-6">Work History</h2>
+
+        <div class="exp-card rounded-xl border border-zinc-200 dark:border-obsidian-700/80 bg-white dark:bg-obsidian-900 p-6 sm:p-7">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-semibold text-zinc-900 dark:text-white">Systems Automation Developer <span class="text-zinc-500 dark:text-zinc-400 font-normal">(Part-Time)</span></h3>
+              <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400 mt-0.5">Marble Slab Creamery · Brownsville, TX</p>
+            </div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded-md border border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 w-fit">
+              ~3 hrs/week saved
+            </span>
+          </div>
+          <ul class="mt-4 space-y-2 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed list-disc list-inside marker:text-indigo-500">
+            <li><span class="font-medium text-zinc-900 dark:text-white">Saved ~3 hours/week of manual reporting labor</span> by engineering an automated Python pipeline converting raw Revel POS exports directly into legacy Excel reporting templates.</li>
+            <li><span class="font-medium text-zinc-900 dark:text-white">Eliminated manual transcription errors</span> across recurring store operations by standardizing schema parsing and output formatting.</li>
+          </ul>
+          <div class="card-tags-row mt-4 flex flex-wrap gap-2">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-obsidian-800 text-zinc-700 dark:text-zinc-300">Python</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-obsidian-800 text-zinc-700 dark:text-zinc-300">ETL / Data Pipelines</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-obsidian-800 text-zinc-700 dark:text-zinc-300">Excel Automation</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-obsidian-800 text-zinc-700 dark:text-zinc-300">Revel POS Data</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects" class="max-w-5xl mx-auto px-5 py-14">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="print-eyebrow font-mono text-xs uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1.5">Selected Engineering Work</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">Featured Projects</h2>
+        </div>
+
+        <!-- Filter Tabs (Hidden on Print) -->
+        <div class="filter-tabs-wrap flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Filter projects by domain">
+          <button type="button" data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap bg-zinc-900 text-white dark:bg-indigo-500 dark:text-white">All (4)</button>
+          <button type="button" data-filter="ml" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/70 dark:hover:bg-obsidian-800">ML &amp; RL</button>
+          <button type="button" data-filter="systems" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/70 dark:hover:bg-obsidian-800">Backend &amp; Systems</button>
+          <button type="button" data-filter="fullstack" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/70 dark:hover:bg-obsidian-800">Full-Stack &amp; Tooling</button>
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      <!-- Verified Public Links Strip -->
+      <div class="also-shipped-strip mt-8 rounded-xl border border-zinc-200 dark:border-obsidian-700/80 bg-white dark:bg-obsidian-900/60 p-5">
+        <div class="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3">Also Live &amp; Public</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <a href="https://boxed-gg-ten.vercel.app" target="_blank" rel="noopener noreferrer"
+            class="group flex items-start justify-between gap-3 p-3 rounded-lg border border-zinc-200/80 dark:border-obsidian-700/60 hover:border-indigo-400 dark:hover:border-indigo-500/60 bg-zinc-50/70 dark:bg-obsidian-950/60 transition-colors">
+            <div>
+              <div class="text-sm font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">boxed.gg LoL Stats</div>
+              <p class="mt-0.5 text-xs text-zinc-600 dark:text-zinc-400">Live Next.js App Router Riot ID lookup across 17 regions with cached profiles and deterministic ratings.</p>
+            </div>
+            <span class="font-mono text-[11px] text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5">Live ↗</span>
+          </a>
+          <a href="https://github.com/BoxedCoffee/neetcode-submissions" target="_blank" rel="noopener noreferrer"
+            class="group flex items-start justify-between gap-3 p-3 rounded-lg border border-zinc-200/80 dark:border-obsidian-700/60 hover:border-indigo-400 dark:hover:border-indigo-500/60 bg-zinc-50/70 dark:bg-obsidian-950/60 transition-colors">
+            <div>
+              <div class="text-sm font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">neetcode-submissions</div>
+              <p class="mt-0.5 text-xs text-zinc-600 dark:text-zinc-400">Active Python 3 algorithms and data structures solutions tracking NeetCode.io interview prep.</p>
+            </div>
+            <span class="font-mono text-[11px] text-zinc-500 dark:text-zinc-400 shrink-0 mt-0.5">Repo ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="border-t border-zinc-200/80 dark:border-obsidian-700/60 bg-white/50 dark:bg-obsidian-900/30">
+      <div class="max-w-5xl mx-auto px-5 py-14">
+        <p class="print-eyebrow font-mono text-xs uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1.5">Technical Stack</p>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white mb-6">Skills</h2>
+
+        <div class="skills-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-xl border border-zinc-200 dark:border-obsidian-700/80 bg-white dark:bg-obsidian-900 p-5">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3">Languages</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-pill">C++</span>
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">SQL</span>
+              <span class="skill-pill">TypeScript</span>
+              <span class="skill-pill">C#</span>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-zinc-200 dark:border-obsidian-700/80 bg-white dark:bg-obsidian-900 p-5">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3">ML &amp; Data</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-pill">PyTorch</span>
+              <span class="skill-pill">Gymnasium</span>
+              <span class="skill-pill">PPO / MCTS</span>
+              <span class="skill-pill">UMAP / t-SNE</span>
+              <span class="skill-pill">K-Means</span>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-zinc-200 dark:border-obsidian-700/80 bg-white dark:bg-obsidian-900 p-5">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3">Backend &amp; Web</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-pill">FastAPI</span>
+              <span class="skill-pill">REST APIs</span>
+              <span class="skill-pill">React</span>
+              <span class="skill-pill">Vite</span>
+              <span class="skill-pill">HTML / CSS</span>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-zinc-200 dark:border-obsidian-700/80 bg-white dark:bg-obsidian-900 p-5">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3">Systems &amp; DevOps</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-pill">Linux / Unix</span>
+              <span class="skill-pill">Docker</span>
+              <span class="skill-pill">GitHub Actions CI</span>
+              <span class="skill-pill">pytest</span>
+              <span class="skill-pill">Git</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research, Awards & Education -->
+    <section id="research" class="border-t border-zinc-200/80 dark:border-obsidian-700/60">
+      <div class="max-w-5xl mx-auto px-5 py-14">
+        <p class="print-eyebrow font-mono text-xs uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1.5">Recognition &amp; Academics</p>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white mb-6">Research, Awards &amp; Education</h2>
+
+        <div class="research-grid grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div class="rounded-xl border border-zinc-200 dark:border-obsidian-700/80 bg-white dark:bg-obsidian-900 p-5">
+            <div class="font-mono text-xs text-indigo-600 dark:text-indigo-400 font-medium mb-1.5">#3 Presentation</div>
+            <h3 class="text-base font-semibold text-zinc-900 dark:text-white">Exoplanet Transit Research</h3>
+            <p class="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Time-series light curve analysis detecting exoplanet transits. Placed #3 for general presentations at the Texas Tech Undergraduate Research Conference.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-zinc-200 dark:border-obsidian-700/80 bg-white dark:bg-obsidian-900 p-5">
+            <div class="font-mono text-xs text-indigo-600 dark:text-indigo-400 font-medium mb-1.5">#30 in the United States</div>
+            <h3 class="text-base font-semibold text-zinc-900 dark:text-white">IEEEXtreme 17.0 &amp; 18.0</h3>
+            <p class="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Ranked #30 nationally across two consecutive 24-hour global competitive programming competitions with the CyberHIB team.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-zinc-200 dark:border-obsidian-700/80 bg-white dark:bg-obsidian-900 p-5">
+            <div class="font-mono text-xs text-indigo-600 dark:text-indigo-400 font-medium mb-1.5">Team Engineering</div>
+            <h3 class="text-base font-semibold text-zinc-900 dark:text-white">NASA Hackathons</h3>
+            <p class="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Collaborated in rapid prototyping and applied scientific data engineering challenges under tight competition timelines.
+            </p>
+          </div>
+        </div>
+
+        <!-- Education & Relocation Card -->
+        <div class="edu-card rounded-xl border border-zinc-200 dark:border-obsidian-700/80 bg-white dark:bg-obsidian-900 p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1">Education</p>
+            <h3 class="text-lg font-semibold text-zinc-900 dark:text-white">B.S. in Computer Science</h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-0.5">University of Texas Rio Grande Valley (UTRGV) · 2026</p>
+          </div>
+          <div class="no-print lg:max-w-md">
+            <p class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">Open to Relocation &amp; Remote</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md text-xs border border-zinc-200 dark:border-obsidian-700 bg-zinc-50 dark:bg-obsidian-850 text-zinc-700 dark:text-zinc-300">Remote</span>
+              <span class="px-2.5 py-1 rounded-md text-xs border border-zinc-200 dark:border-obsidian-700 bg-zinc-50 dark:bg-obsidian-850 text-zinc-700 dark:text-zinc-300">Austin</span>
+              <span class="px-2.5 py-1 rounded-md text-xs border border-zinc-200 dark:border-obsidian-700 bg-zinc-50 dark:bg-obsidian-850 text-zinc-700 dark:text-zinc-300">Dallas</span>
+              <span class="px-2.5 py-1 rounded-md text-xs border border-zinc-200 dark:border-obsidian-700 bg-zinc-50 dark:bg-obsidian-850 text-zinc-700 dark:text-zinc-300">Houston</span>
+              <span class="px-2.5 py-1 rounded-md text-xs border border-zinc-200 dark:border-obsidian-700 bg-zinc-50 dark:bg-obsidian-850 text-zinc-700 dark:text-zinc-300">San Antonio</span>
+              <span class="px-2.5 py-1 rounded-md text-xs border border-zinc-200 dark:border-obsidian-700 bg-zinc-50 dark:bg-obsidian-850 text-zinc-700 dark:text-zinc-300">Bay Area</span>
+              <span class="px-2.5 py-1 rounded-md text-xs border border-zinc-200 dark:border-obsidian-700 bg-zinc-50 dark:bg-obsidian-850 text-zinc-700 dark:text-zinc-300">Seattle</span>
+              <span class="px-2.5 py-1 rounded-md text-xs border border-zinc-200 dark:border-obsidian-700 bg-zinc-50 dark:bg-obsidian-850 text-zinc-700 dark:text-zinc-300">NYC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA (Hidden on Print) -->
+    <section id="contact" class="contact-cta-section max-w-5xl mx-auto px-5 py-14">
+      <div class="rounded-2xl border border-zinc-200 dark:border-obsidian-700 bg-white dark:bg-obsidian-900 p-8 sm:p-10 text-center relative overflow-hidden">
+        <div class="hero-glow absolute inset-0 pointer-events-none opacity-80"></div>
+        <div class="relative">
+          <p class="font-mono text-xs uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">Get in Touch</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">Let&rsquo;s build something reliable.</h2>
+          <p class="mt-3 max-w-xl mx-auto text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
+            Ready to contribute immediately on Machine Learning, Data Engineering, or Backend / Full-Stack SWE teams. Reach out by email, phone, or request a walkthrough of private repos.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <a href="mailto:awanhamza0@gmail.com"
+              class="h-10 px-5 rounded-lg bg-zinc-900 text-white dark:bg-indigo-500 dark:hover:bg-indigo-400 hover:bg-zinc-800 text-sm font-medium inline-flex items-center gap-2 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              awanhamza0@gmail.com
+            </a>
+            <button id="footerCopyEmail" type="button"
+              class="h-10 px-4 rounded-lg border border-zinc-300 dark:border-obsidian-700 bg-white dark:bg-obsidian-950 hover:border-zinc-400 dark:hover:border-zinc-500 text-sm font-medium inline-flex items-center gap-2 transition-colors">
+              Copy Email
+            </button>
+            <a href="tel:9566671664"
+              class="h-10 px-4 rounded-lg border border-zinc-300 dark:border-obsidian-700 bg-white dark:bg-obsidian-950 hover:border-zinc-400 dark:hover:border-zinc-500 text-sm font-mono inline-flex items-center gap-2 transition-colors">
+              956-667-1664
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="no-print border-t border-zinc-200/80 dark:border-obsidian-700/60 py-8">
+    <div class="max-w-5xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+      <span>&copy; 2026 Hamza Awan · Brownsville, TX</span>
+      <div class="flex items-center gap-5">
+        <a href="./Hamza_Awan_Resume.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors">Resume</a>
+        <a href="https://github.com/BoxedCoffee" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors">GitHub</a>
+        <a href="https://linkedin.com/in/hamza-awan-dev" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors">LinkedIn</a>
+        <a href="https://boxed-gg-ten.vercel.app" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors">boxed.gg</a>
+        <a href="mailto:awanhamza0@gmail.com" class="hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Case Study Modal -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalBackdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <div class="modal-enter relative z-10 w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-zinc-200 dark:border-obsidian-700 bg-white dark:bg-obsidian-900 shadow-2xl p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span id="modalBadge" class="inline-block font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 mb-2"></span>
+          <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white tracking-tight"></h3>
+          <p id="modalSubtitle" class="text-sm text-zinc-500 dark:text-zinc-400 mt-1"></p>
+        </div>
+        <button id="modalClose" type="button" aria-label="Close modal"
+          class="w-8 h-8 rounded-lg border border-zinc-200 dark:border-obsidian-700 text-zinc-500 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-obsidian-800 flex items-center justify-center shrink-0 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div id="modalMetrics" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 my-5"></div>
+
+      <div class="space-y-4 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+        <div>
+          <h4 class="font-semibold text-zinc-900 dark:text-white mb-1.5">Impact Summary</h4>
+          <p id="modalOverview"></p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-zinc-900 dark:text-white mb-1.5">Architecture &amp; Engineering Highlights</h4>
+          <ul id="modalHighlights" class="space-y-1.5 list-disc list-inside marker:text-indigo-500"></ul>
+        </div>
+        <div id="modalMetaBlock" class="hidden rounded-lg border border-zinc-200 dark:border-obsidian-700/80 bg-zinc-50 dark:bg-obsidian-850 p-3.5 text-xs text-zinc-600 dark:text-zinc-300"></div>
+        <div>
+          <h4 class="font-semibold text-zinc-900 dark:text-white mb-2">Stack</h4>
+          <div id="modalTags" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <div id="modalActions" class="mt-6 pt-5 border-t border-zinc-200 dark:border-obsidian-700/80 flex flex-wrap items-center justify-between gap-3"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-lg bg-zinc-900 text-white dark:bg-zinc-100 dark:text-obsidian-950 text-xs font-medium shadow-lg toast-enter"></div>
+
+  <script>
+    // Apply uniform classes to skill pills
+    document.querySelectorAll('.skill-pill').forEach((el) => {
+      el.className = 'skill-pill font-mono text-xs px-2.5 py-1 rounded-md border border-zinc-200 dark:border-obsidian-700 bg-zinc-50 dark:bg-obsidian-850 text-zinc-700 dark:text-zinc-200';
+    });
+
+    const PROJECTS = [
+      {
+        id: 'loldraft',
+        title: 'LoLDraft',
+        subtitle: 'Neural Draft Encoding & Evidence-Based Draft Studio',
+        badge: 'CSCI 4390 Senior Project',
+        categories: ['ml', 'systems', 'fullstack'],
+        // Outcome-first copy for 6-second recruiter scan
+        outcome: 'Analyzed 751,339 deduplicated League of Legends matches across 49 patches & 172 champions, cutting startup memory overhead with a ~19.7 MB precomputed .npz cache (bypassing pandas/pyarrow) and validating reliability with 21 automated tests.',
+        printBullets: [
+          'Trained a 2.5M-parameter multi-task PyTorch DraftModel (256-dim embeddings, 53.6% val acc) with UMAP/t-SNE + K-Means archetype clustering and an empirical-Bayes lift recommender.',
+          'Rebuilt from Streamlit into a modular Python backend + static neutral-obsidian frontend; Dockerized with ~19.7 MB precomputed .npz cache, GitHub Actions CI, and 21 passing tests.',
+          'Team: Irwing Vazquez, Othman Abdella · Faculty Adviser: Yessenia Rodriguez (UTRGV CSCI 4390).'
+        ],
+        metrics: [
+          { value: '751,339', label: 'Deduplicated Matches' },
+          { value: '53.6%', label: 'Validation Accuracy' },
+          { value: '~19.7 MB', label: 'Precomputed .npz Cache' },
+          { value: '2.5M / 256d', label: 'PyTorch Params / Emb' },
+          { value: '21 Tests', label: 'Unit & Integration' },
+          { value: '49 Patches', label: '172 Champions' },
+        ],
+        highlights: [
+          'Trained a 2.5M-parameter multi-task PyTorch DraftModel producing 256-dimensional draft embeddings (53.6% validation accuracy), clustered into archetypes via UMAP/t-SNE and K-Means.',
+          'Implemented an evidence-based pick/ban recommender using empirical-Bayes lift for synergy and counter estimation.',
+          'Rebuilt from a monolithic Streamlit prototype into a modular Python backend plus static neutral-obsidian frontend.',
+          'Dockerized with a precomputed .npz cache (~19.7 MB) that bypasses pandas/pyarrow at startup, backed by GitHub Actions CI and 21 passing unit/integration tests.',
+        ],
+        meta: 'CSCI 4390 Senior Project · Team: Hamza Awan, Irwing Vazquez, Othman Abdella · Faculty Adviser: Yessenia Rodriguez (UTRGV).',
+        tags: ['Python', 'PyTorch', 'NumPy', 'Docker', 'GitHub Actions CI', 'UMAP / t-SNE', 'K-Means', 'SQLite', 'pytest'],
+        repoUrl: 'https://github.com/BoxedCoffee/LoLDraft',
+        repoLabel: 'GitHub Repo',
+        printUrlText: 'github.com/BoxedCoffee/LoLDraft',
+        statusNote: 'Public · Pinned',
+        isPublic: true,
+      },
+      {
+        id: 'spirezero',
+        title: 'SpireZero',
+        subtitle: 'Autonomous RL Agent for Slay the Spire (PPO + MCTS)',
+        badge: 'Reinforcement Learning · C++',
+        categories: ['ml', 'systems'],
+        outcome: 'Achieved a 63% Act 1 boss clear rate (~3× over the 22% baseline) across 90,000+ training episodes at 3.5+ episodes/sec on a single RTX 4090, eliminating native C++ heap corruption crashes.',
+        printBullets: [
+          'Paired PPO + MCTS with action masking via a Python-to-C++ native bridge and async multiprocessing inference server on an RTX 4090 (3.5+ episodes/sec, 90,000+ episodes).',
+          'Improved Act 1 boss clear rate to 63% (~3× over 22% baseline) while diagnosing and resolving 0xC0000374 C++ heap corruptions for stable self-play.'
+        ],
+        metrics: [
+          { value: '63%', label: 'Act 1 Boss Clear Rate' },
+          { value: '~3×', label: 'Over 22% Baseline' },
+          { value: '90,000+', label: 'Training Episodes' },
+          { value: '3.5+ ep/s', label: 'Throughput (RTX 4090)' },
+        ],
+        highlights: [
+          'Combined PPO policy/value learning with Monte Carlo Tree Search (MCTS) and action masking across a Python-to-C++ pybind11 native bridge.',
+          'Built an async multiprocessing inference server on a single RTX 4090 sustaining 3.5+ episodes/sec over 90,000+ training episodes.',
+          'Achieved a 63% Act 1 boss clear rate (~3× improvement over the 22% baseline).',
+          'Diagnosed and resolved 0xC0000374 C++ heap corruptions across the native boundary for stable long-running self-play.',
+        ],
+        meta: null,
+        tags: ['C++', 'Python', 'PyTorch', 'pybind11', 'CMake', 'PPO', 'MCTS', 'Gymnasium', 'Multiprocessing'],
+        repoUrl: 'https://github.com/BoxedCoffee/SpireZero',
+        repoLabel: 'GitHub Repo',
+        printUrlText: 'github.com/BoxedCoffee/SpireZero',
+        statusNote: 'Public · Pinned',
+        isPublic: true,
+      },
+      {
+        id: 'chess-coach',
+        title: 'Chess Coach',
+        subtitle: 'Hybrid AI Chess Coaching Application',
+        badge: 'Full-Stack · Hybrid AI',
+        categories: ['fullstack', 'systems'],
+        outcome: 'Accelerated the deterministic chess evaluation pass 2.47× (164.7 ms → 66.8 ms across 130 evals) while preventing LLM move hallucinations by grounding local Qwen4-35B-A3B explanations in Stockfish 19 JSON.',
+        printBullets: [
+          'Optimized deterministic python-chess pass 2.47× (164.7 ms → 66.8 ms, 130 evals) using bitboard-masked move/capture generation and copy(stack=False).',
+          'Built FastAPI + Vite React app pairing Stockfish 19 and local Qwen4-35B-A3B (UD-IQ4_XS) via llama-server with self-healing restarts, promotion picker, board flip, Copy FEN, optimistic rollback, localStorage persistence, and 10/10 passing unit tests.'
+        ],
+        metrics: [
+          { value: '2.47×', label: 'Engine Pass Speedup' },
+          { value: '66.8 ms', label: 'Down from 164.7 ms' },
+          { value: '130 Evals', label: 'Benchmark Sample' },
+          { value: '10 / 10', label: 'Unit Tests Passing' },
+        ],
+        highlights: [
+          'Optimized deterministic evaluation 2.47× (164.7 ms → 66.8 ms across 130 evaluations) via bitboard-masked move/capture generation and copy(stack=False).',
+          'Decoupled move truth from prose generation: Stockfish 19 + python-chess emit structured JSON translated by local Qwen4-35B-A3B (UD-IQ4_XS) via llama-server without hallucinating moves.',
+          'Engineered FastAPI backend + Vite React frontend with self-healing Stockfish restarts, promotion picker, board flip, Copy FEN, optimistic rollback, and localStorage persistence.',
+          'Verified core logic and state transitions with 10/10 passing unit tests.',
+        ],
+        meta: 'Source repository is currently private. Reach out via email for a live demo or code walkthrough.',
+        tags: ['FastAPI', 'React', 'Vite', 'TypeScript', 'Stockfish 19', 'python-chess', 'llama-server', 'pytest'],
+        repoUrl: null,
+        demoMailto: 'mailto:awanhamza0@gmail.com?subject=Chess%20Coach%20Demo%20Request',
+        printUrlText: 'Private repo · Demo on request',
+        statusNote: 'Private repo · Demo on request',
+        isPublic: false,
+      },
+      {
+        id: 'rawaccel-tuner',
+        title: 'LoL RawAccel Tuner',
+        subtitle: 'Sensitivity & Synchronous Curve Calibration Studio',
+        badge: 'Systems Tooling · HCI',
+        categories: ['systems', 'fullstack'],
+        outcome: 'Delivers bit-exact hand speed recovery and exact 4-parameter Gain-LUT inversion at 1600 DPI / 1000 Hz, scoring player calibration via 2 ms telemetry (8 ms EMA) and bivariate ISO 9241-9 Effective Throughput.',
+        printBullets: [
+          'Python/Tkinter calibration studio for Raw Accel synchronous curves (1600 DPI / 1000 Hz) with exact 4-parameter Gain-LUT inversion and bit-exact hand speed recovery.',
+          'Captures 2 ms telemetry with 8 ms EMA filtering, bivariate ISO 9241-9 Effective Throughput (TP_e), Peripheral Vision Mode, edge-pan drill, log-space softmax run synthesis, and a guided 3-step studio UI.'
+        ],
+        metrics: [
+          { value: '1600 / 1kHz', label: 'Target DPI / Polling' },
+          { value: '2 ms / 8 ms', label: 'Telemetry / EMA Filter' },
+          { value: '4-Param', label: 'Exact Gain-LUT Inversion' },
+          { value: '3-Step', label: 'Guided Studio UI' },
+        ],
+        highlights: [
+          'Implemented exact 4-parameter Gain-LUT inversion and bit-exact hand speed recovery for Raw Accel synchronous sensitivity curves.',
+          'Streams 2 ms high-frequency input telemetry smoothed with an 8 ms exponential moving average (EMA) filter.',
+          'Quantifies aiming efficiency via bivariate ISO 9241-9 Effective Throughput (TP_e), Peripheral Vision Mode, and an edge-pan drill.',
+          'Uses log-space softmax run synthesis inside a guided 3-step studio UI.',
+        ],
+        meta: 'Desktop tool repository is currently private. Reach out via email for a walkthrough.',
+        tags: ['Python', 'Tkinter', 'Raw Accel', 'Telemetry', 'ISO 9241-9', 'Numerical Methods'],
+        repoUrl: null,
+        demoMailto: 'mailto:awanhamza0@gmail.com?subject=LoL%20RawAccel%20Tuner%20Demo%20Request',
+        printUrlText: 'Private repo · Demo on request',
+        statusNote: 'Private repo · Demo on request',
+        isPublic: false,
+      }
+    ];
+
+    const grid = document.getElementById('projectsGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    let lastFocusedTrigger = null;
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function renderProjects(filter = 'all') {
+      const items = filter === 'all'
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.categories.includes(filter));
+
+      grid.innerHTML = items.map((p) => `
+        <article class="card-surface flex flex-col justify-between rounded-xl border border-zinc-200 dark:border-obsidian-700/80 bg-white dark:bg-obsidian-900 p-6 hover:border-indigo-400/70 dark:hover:border-indigo-500/60">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">${escapeHtml(p.badge)}</span>
+              <span class="no-print font-mono text-[11px] ${p.isPublic ? 'text-emerald-600 dark:text-emerald-400' : 'text-zinc-500 dark:text-zinc-400'}">${escapeHtml(p.statusNote)}</span>
+              <span class="print-only print-link-url">${escapeHtml(p.printUrlText)}</span>
+            </div>
+
+            <h3 class="text-xl font-bold tracking-tight text-zinc-900 dark:text-white">${escapeHtml(p.title)}</h3>
+            <p class="text-xs font-medium text-zinc-500 dark:text-zinc-400 mt-0.5">${escapeHtml(p.subtitle)}</p>
+
+            <!-- Screen Outcome-First Summary -->
+            <p class="no-print mt-3 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">${escapeHtml(p.outcome)}</p>
+
+            <!-- Print-Only Concise Resume Bullets -->
+            <ul class="print-only mt-1.5 space-y-1 text-xs text-zinc-800 list-disc list-inside">
+              ${p.printBullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}
+            </ul>
+
+            <!-- Compact Metrics -->
+            <div class="card-metrics-row mt-4 grid grid-cols-2 gap-2">
+              ${p.metrics.slice(0, 2).map((m) => `
+                <div class="rounded-lg border border-zinc-200/80 dark:border-obsidian-700/60 bg-zinc-50/80 dark:bg-obsidian-950/60 px-3 py-2">
+                  <div class="font-mono text-sm font-semibold text-zinc-900 dark:text-white">${escapeHtml(m.value)}</div>
+                  <div class="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">${escapeHtml(m.label)}</div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Stack Tags (Secondary) -->
+            <div class="card-tags-row mt-4 flex flex-wrap gap-1.5">
+              ${p.tags.slice(0, 5).map((t) => `
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-zinc-100 dark:bg-obsidian-800 text-zinc-700 dark:text-zinc-300">${escapeHtml(t)}</span>
+              `).join('')}
+              ${p.tags.length > 5 ? `<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-zinc-100 dark:bg-obsidian-800 text-zinc-500 dark:text-zinc-400">+${p.tags.length - 5}</span>` : ''}
+            </div>
+          </div>
+
+          <div class="card-footer-actions mt-5 pt-4 border-t border-zinc-200/80 dark:border-obsidian-700/60 flex items-center justify-between gap-3">
+            <button type="button" data-open-modal="${escapeHtml(p.id)}"
+              class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 inline-flex items-center gap-1 transition-colors">
+              Architecture &amp; Details
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </button>
+            ${p.repoUrl ? `
+              <a href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer"
+                class="font-mono text-xs text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white inline-flex items-center gap-1 transition-colors">
+                ${escapeHtml(p.repoLabel)} ↗
+              </a>
+            ` : `
+              <a href="${escapeHtml(p.demoMailto)}"
+                class="font-mono text-[11px] text-zinc-500 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 inline-flex items-center gap-1 transition-colors">
+                Request Demo ✉
+              </a>
+            `}
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('[data-open-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          lastFocusedTrigger = btn;
+          openModal(btn.getAttribute('data-open-modal'));
+        });
+      });
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterButtons.forEach((b) => {
+          b.setAttribute('aria-selected', 'false');
+          b.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/70 dark:hover:bg-obsidian-800';
+        });
+        btn.setAttribute('aria-selected', 'true');
+        btn.className = 'filter-btn active px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap bg-zinc-900 text-white dark:bg-indigo-500 dark:text-white';
+        renderProjects(filter);
+      });
+    });
+
+    // Modal logic
+    const modal = document.getElementById('projectModal');
+    const modalClose = document.getElementById('modalClose');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+
+    function openModal(id) {
+      const p = PROJECTS.find((item) => item.id === id);
+      if (!p) return;
+      document.getElementById('modalBadge').textContent = p.badge;
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalSubtitle').textContent = p.subtitle;
+      document.getElementById('modalOverview').textContent = p.outcome;
+
+      document.getElementById('modalMetrics').innerHTML = p.metrics.map((m) => `
+        <div class="rounded-lg border border-zinc-200 dark:border-obsidian-700/80 bg-zinc-50 dark:bg-obsidian-850 px-3 py-2.5">
+          <div class="font-mono text-sm font-semibold text-zinc-900 dark:text-white">${escapeHtml(m.value)}</div>
+          <div class="text-[11px] text-zinc-500 dark:text-zinc-400">${escapeHtml(m.label)}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('modalHighlights').innerHTML = p.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('');
+
+      const metaBlock = document.getElementById('modalMetaBlock');
+      if (p.meta) {
+        metaBlock.textContent = p.meta;
+        metaBlock.classList.remove('hidden');
+      } else {
+        metaBlock.classList.add('hidden');
+      }
+
+      document.getElementById('modalTags').innerHTML = p.tags.map((t) => `
+        <span class="font-mono text-[11px] px-2.5 py-1 rounded-md border border-zinc-200 dark:border-obsidian-700 bg-zinc-50 dark:bg-obsidian-850 text-zinc-700 dark:text-zinc-200">${escapeHtml(t)}</span>
+      `).join('');
+
+      document.getElementById('modalActions').innerHTML = `
+        <span class="font-mono text-xs ${p.isPublic ? 'text-emerald-600 dark:text-emerald-400' : 'text-zinc-500 dark:text-zinc-400'}">${escapeHtml(p.statusNote)}</span>
+        <div class="flex items-center gap-2.5">
+          ${p.repoUrl ? `
+            <a href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer"
+              class="h-9 px-4 rounded-lg bg-zinc-900 text-white dark:bg-indigo-500 dark:hover:bg-indigo-400 hover:bg-zinc-800 text-xs font-medium inline-flex items-center gap-1.5 transition-colors">
+              ${escapeHtml(p.repoLabel)} ↗
+            </a>
+          ` : `
+            <a href="${escapeHtml(p.demoMailto)}"
+              class="h-9 px-4 rounded-lg bg-zinc-900 text-white dark:bg-indigo-500 dark:hover:bg-indigo-400 hover:bg-zinc-800 text-xs font-medium inline-flex items-center gap-1.5 transition-colors">
+              Request Demo ✉
+            </a>
+          `}
+          <button type="button" id="modalDoneBtn"
+            class="h-9 px-4 rounded-lg border border-zinc-300 dark:border-obsidian-700 text-xs font-medium hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition-colors">
+            Close
+          </button>
+        </div>
+      `;
+
+      document.getElementById('modalDoneBtn').addEventListener('click', closeModal);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      modalClose.focus();
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      if (lastFocusedTrigger) {
+        lastFocusedTrigger.focus();
+        lastFocusedTrigger = null;
+      }
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', closeModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    // Ensure all 4 projects render before printing even if a filter tab was active
+    window.addEventListener('beforeprint', () => {
+      renderProjects('all');
+    });
+    window.addEventListener('afterprint', () => {
+      const activeBtn = document.querySelector('.filter-btn.active');
+      renderProjects(activeBtn ? activeBtn.getAttribute('data-filter') : 'all');
+    });
+
+    document.getElementById('printResumeBtn').addEventListener('click', () => {
+      window.print();
+    });
+
+    // Toast + Copy Email
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    function copyEmail() {
+      const email = 'awanhamza0@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => {
+          showToast('Copied awanhamza0@gmail.com');
+        }).catch(() => fallbackCopy(email));
+      } else {
+        fallbackCopy(email);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied ' + text);
+      } catch (e) {
+        showToast('Email: ' + text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById('navCopyEmail').addEventListener('click', copyEmail);
+    document.getElementById('heroCopyEmail').addEventListener('click', copyEmail);
+    document.getElementById('footerCopyEmail').addEventListener('click', copyEmail);
+
+    // Theme toggle with localStorage wrapped safely
+    const html = document.documentElement;
+    try {
+      const savedTheme = localStorage.getItem('ha-theme');
+      if (savedTheme === 'light') html.classList.remove('dark');
+      else if (savedTheme === 'dark') html.classList.add('dark');
+    } catch (e) { /* ignore storage errors */ }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const isDark = html.classList.toggle('dark');
+      try {
+        localStorage.setItem('ha-theme', isDark ? 'dark' : 'light');
+      } catch (e) { /* ignore storage errors */ }
+    });
+
+    // Initial render
+    renderProjects('all');
+  </script>
+</body>
+</html>
